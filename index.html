@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chatarras Raid 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#100e0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chatarras Raid">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100e0c;--card:#1b1815;--card2:#25201b;--ink:#f5ede2;--mute:#b5a896;--sand:#e8a24a;--fire:#e2461c;--sand2:#3a2a18;--blue:#ff7a3d;--line:#352d25;--ok:#7bd88f;--bad:#ff6b57}
+:root[data-theme=light]{color-scheme:light;--bg:#f4ece0;--card:#fff;--card2:#fbf4ea;--ink:#16120e;--mute:#6a5e50;--sand2:#f5dcb8;--line:#e2d4c0;--blue:#c2360f;--ok:#227a3e;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0 0 .4em;letter-spacing:.01em}
+h1{font-size:clamp(42px,8vw,80px)}h2{font-size:clamp(30px,5.5vw,48px)}h3{font-size:22px;margin-top:1.2em}
+a{color:var(--blue)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{position:relative;color:#fff;overflow:hidden;min-height:min(78vh,640px);display:flex;align-items:flex-end}
+header svg.sky{position:absolute;inset:0;width:100%;height:100%}
+header .wrap{position:relative;width:100%;padding-top:90px;padding-bottom:28px}
+.kick{font:italic 800 18px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand);margin:0 0 6px}
+header h1{text-shadow:0 4px 30px rgba(0,0,0,.45);max-width:12ch}
+header p{font-size:18px;max-width:46ch;margin:.2em 0;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.count{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px}
+.count div{background:rgba(16,14,12,.72);backdrop-filter:blur(6px);border-left:4px solid var(--fire);padding:8px 16px}
+.count b{display:block;font:40px/1 Anton,sans-serif}
+.count span{font:italic 600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
+#status{font-size:13px;opacity:.85;margin-top:8px}
+nav{position:sticky;top:0;z-index:10;background:#0b0a09;border-bottom:1px solid #2a231c}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:4px 16px}
+nav a{flex:none;color:#bfb2a2;text-decoration:none;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font:600 13px Barlow,sans-serif}
+nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav a.on{color:var(--fire)}
+@media(max-width:760px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid #2a231c;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}nav .wrap{justify-content:space-between;padding:2px 4px}nav a{padding:6px 8px}}
+main{padding:28px 0 60px}
+section{display:none}section.on{display:block}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:0 0 24px}
+.tile{position:relative;min-height:150px;border-radius:6px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;text-decoration:none;color:#fff;font:26px/1 Anton,sans-serif;text-transform:uppercase}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.65))}
+.tile span{position:relative;z-index:1}.tile small{display:block;font:italic 600 14px "Barlow Condensed",sans-serif;color:var(--sand);margin-top:4px}
+.t1{background:radial-gradient(circle at 75% 25%,#ffd08a 0 8%,transparent 9%),linear-gradient(160deg,#c9692a,#7a3112 60%,#3b1a0c)}
+.t2{background:repeating-linear-gradient(115deg,#5a4634 0 14px,#4a3929 14px 28px)}
+.t3{background:linear-gradient(200deg,#2b4c6e,#14202c 70%)}
+.t4{background:linear-gradient(170deg,#e8a24a,#a35a1f 55%,#4d2a10)}
+.t5{background:radial-gradient(ellipse at 30% 110%,#d07b35 0 40%,transparent 41%),linear-gradient(#3a2416,#170f0a)}
+.t6{background:repeating-linear-gradient(45deg,#2a2622 0 10px,#211e1a 10px 20px)}
+.t7{background:linear-gradient(135deg,#e2461c,#7d1f0a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
+.card h3{margin-top:0;color:var(--sand)}
+.note{font-size:14px;color:var(--mute)}
+.warn{background:var(--card2);border-left:5px solid var(--fire);padding:12px 16px;margin:14px 0}
+svg.map{width:100%;height:auto;display:block}
+.stage{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.stage .n{font:34px/1 Anton,sans-serif;color:var(--fire);text-transform:uppercase}
+.stage .d{font:italic 600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
+.stage b{font:21px Anton,sans-serif;text-transform:uppercase;font-weight:400}
+.tag{display:inline-block;font:italic 600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:2px 10px;background:var(--card2);border:1px solid var(--line);margin:6px 4px 0 0;border-radius:3px}
+form.add{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 10px}
+input[type=checkbox]{min-height:0;width:24px;height:24px;accent-color:var(--fire)}
+button{background:var(--fire);color:#fff;border:0;font:italic 800 17px "Barlow Condensed",sans-serif;text-transform:uppercase;cursor:pointer;padding:6px 20px}
+button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line);padding:4px 12px;min-height:36px;font-size:15px}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.row .t{flex:1 1 220px}
+.row.done .t{text-decoration:line-through;color:var(--mute)}
+.row select{min-height:36px;font-size:14px;padding:2px 6px}
+.filters{display:flex;gap:8px;overflow-x:auto;margin:10px 0;padding-bottom:4px}
+.filters button{flex:none;background:#5d554c;color:#f5ede2;border-radius:10px;font-size:18px;padding:6px 20px}
+.filters button.on{background:var(--fire)}
+.bar{height:8px;background:var(--line);overflow:hidden;margin-top:4px;transform:skewX(-20deg)}
+.bar i{display:block;height:100%;background:var(--sand)}
+.bar i.over{background:var(--bad)}
+.big{font:clamp(36px,6vw,56px)/1 Anton,sans-serif;color:var(--fire)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:italic 600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
+details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sand);border-radius:4px;padding:12px 16px;margin:8px 0}
+details[open]{border-left-color:var(--fire)}
+summary{font:20px Anton,sans-serif;text-transform:uppercase;cursor:pointer;min-height:28px}
+details ol,details ul{margin:.5em 0;padding-left:1.3em}
+pre,.scroll{overflow-x:auto}
+@media(max-width:760px){.stage{grid-template-columns:1fr;gap:4px}header{min-height:min(88vh,620px)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.dust{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{to{transform:translateX(-40px)}}}
+#login{position:fixed;inset:0;z-index:50;background:rgba(10,8,6,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+#login[hidden]{display:none}
+#login form{max-width:420px;width:100%;display:grid;gap:12px}
+
+header .wrap{padding-top:calc(90px + env(safe-area-inset-top))}
+body:not([data-tab=raid]) header{min-height:0}
+body:not([data-tab=raid]) header .wrap{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:14px}
+body:not([data-tab=raid]) header h1{font-size:28px;max-width:none}
+body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=raid]) .count{display:none}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div id="login" hidden>
+  <form id="fLogin" class="card">
+    <h2>Entrar al equipo</h2>
+    <p class="note">Solo los 3 del equipo tienen cuenta. Si no tienes, pídesela a quien gestiona la app. La sesión se queda guardada en este móvil.</p>
+    <input id="lEmail" type="email" placeholder="tu@email.com" autocomplete="username" required aria-label="Email">
+    <input id="lPass" type="password" placeholder="Contraseña" autocomplete="current-password" required aria-label="Contraseña">
+    <button id="lBtn">Entrar</button>
+    <p class="note" id="lMsg"></p>
+  </form>
+</div>
+<header>
+<svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a12"/><stop offset=".45" stop-color="#b4552a"/><stop offset=".75" stop-color="#f0a85a"/></linearGradient>
+<radialGradient id="sun" cx="0.72" cy="0.42" r="0.35"><stop offset="0" stop-color="#ffe2a8"/><stop offset=".25" stop-color="#ffb767" stop-opacity=".8"/><stop offset="1" stop-color="#ffb767" stop-opacity="0"/></radialGradient>
+<linearGradient id="d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e09450"/><stop offset="1" stop-color="#8a4218"/></linearGradient>
+<linearGradient id="d2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c46a2c"/><stop offset="1" stop-color="#5a260c"/></linearGradient>
+<linearGradient id="d3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3613"/><stop offset="1" stop-color="#1a0d07"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient>
+<filter id="blur"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="700" fill="url(#sk)"/>
+<rect width="1200" height="700" fill="url(#sun)"/>
+<circle cx="865" cy="300" r="46" fill="#ffe7b8"/>
+<path d="M0 420 C180 360 330 400 470 380 S760 300 900 350 S1100 330 1200 360 V700 H0Z" fill="url(#d1)"/>
+<path d="M0 500 C200 440 360 480 560 430 C700 395 820 470 1000 450 S1150 430 1200 440 V700 H0Z" fill="url(#d2)"/>
+
+<g class="dust"><ellipse cx="700" cy="470" rx="190" ry="44" fill="#f3c08a" opacity=".5" filter="url(#blur)"/><ellipse cx="560" cy="455" rx="120" ry="30" fill="#ffd9a8" opacity=".45" filter="url(#blur)"/></g>
+<g transform="translate(770 442) scale(1.05)" fill="#120d0a"><rect x="14" y="0" width="96" height="6"/><path d="M8 10 h92 l10 22 h26 v26 h-146 v-30 z"/><path d="M22 14 h32 v16 h-40z M60 14 h34 l8 16 h-42z" fill="#e7a05a" opacity=".55"/><rect x="-8" y="26" width="10" height="26" rx="4"/><circle cx="28" cy="58" r="14"/><circle cx="116" cy="58" r="14"/></g>
+<path d="M0 590 C260 540 520 600 760 560 S1060 560 1200 580 V700 H0Z" fill="url(#d3)"/>
+<rect width="1200" height="700" fill="url(#d3)" opacity=".0"/>
+<rect width="1200" height="700" fill="url(#shade)"/>
+</svg>
+<div class="wrap">
+  <p class="kick">Raid solidario · 29 oct al 5 nov 2027</p>
+  <h1>Chatarras Raid · Destino Marrakech</h1>
+  <p>6 etapas desde Tánger hasta Marrakech, con un vivac cada noche. 3 pilotos y un coche de más de 20 años.</p>
+  <div class="count" id="count"></div>
+  <p id="status">Cargando…</p>
+</div>
+</header>
+<nav><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<section id="raid">
+  <div class="tiles">
+<a class="tile t1" href="#raid-etapas"><span>Recorrido<small>8 etapas y vivacs</small></span></a>
+<a class="tile t2" href="#tareas"><span>Tareas<small>Antes de salir</small></span></a>
+<a class="tile t3" href="#turnos"><span>Pilotos<small>Turnos al volante</small></span></a>
+<a class="tile t4" href="#gastos"><span>Gastos<small>Bote y reparto</small></span></a>
+<a class="tile t5" href="#material"><span>Material<small>Obligatorio y extra</small></span></a>
+<a class="tile t6" href="#mecanica"><span>Mecánica<small>Reparar en pista</small></span></a>
+<a class="tile t7" href="#extras"><span>Inside bivouac<small>Lo que se olvida</small></span></a>
+</div>
+  <h2>El raid de un vistazo</h2>
+  <div class="grid" id="facts"></div>
+  <div class="warn"><b>Recorrido orientativo.</b> La organización aún no ha publicado el roadbook de 2027. Estas etapas salen de las crónicas de las ediciones de noviembre de 2024 a 2026. Cuando llegue el oficial, se actualiza.</div>
+  <h3 id="raid-etapas">Etapas e itinerario</h3>
+  <div class="card" style="background:#e8a24a;margin-bottom:8px"><svg class="map" viewBox="0 0 520 330" role="img" aria-label="Mapa esquemático de la ruta de Tánger a Marrakech">
+    <path d="M0 300 C60 270 110 290 170 268 S280 250 340 272 S450 255 520 268 V330 H0Z" fill="#d18f24"/>
+    <path d="M0 318 C80 300 150 316 230 298 S380 290 520 304 V330 H0Z" fill="#b97a17"/>
+    <polyline points="250,22 285,92 360,190 300,212 286,196 230,182" fill="none" stroke="#1d1a16" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>
+    <g font-family="Archivo,sans-serif" font-size="15" font-weight="700" fill="#1d1a16">
+      <circle cx="250" cy="22" r="8" fill="#2340c8"/><text x="264" y="27">Tánger</text>
+      <circle cx="285" cy="92" r="7" fill="#1d1a16"/><text x="298" y="97">Atlas Medio</text>
+      <circle cx="360" cy="190" r="7" fill="#1d1a16"/><text x="372" y="186">Merzouga</text>
+      <circle cx="300" cy="212" r="6" fill="#1d1a16"/><text x="312" y="232">Valle del Draa</text>
+      <circle cx="286" cy="196" r="6" fill="#1d1a16"/><text x="212" y="222" text-anchor="end">Ouarzazate</text>
+      <circle cx="230" cy="182" r="9" fill="#2340c8"/><text x="118" y="178">Marrakech</text>
+    </g>
+    <text x="10" y="70" font-family="Archivo,sans-serif" font-size="13" fill="#1d1a16" opacity=".75">Ferry desde Cádiz incluido</text>
+    <path d="M20 40 L240 22" stroke="#2340c8" stroke-width="3" stroke-dasharray="4 6"/>
+  </svg></div>
+  <div id="stages"></div>
+  <h3>Logística y documentación</h3>
+  <div class="grid" id="logi"></div>
+  <p class="note">Fuentes: <a href="https://chatarrasraid.com/faq-1m/">FAQ oficial</a>, <a href="https://chatarrasraid.com/vehiculos/">normas de vehículos</a>, <a href="https://chatarrasraid.com/reservatuplaza/">reservas</a> y la <a href="https://www.exteriores.gob.es/Embajadas/rabat/es/ViajarA/Paginas/Documentaci%C3%B3n-y-tr%C3%A1mites-.aspx">Embajada de España en Rabat</a>.</p>
+</section>
+
+<section id="roadbook">
+  <h2>Roadbook oficial</h2>
+  <div class="warn" id="rbInfo"><b>Todavía no ha salido.</b> Cuando la organización lo mande, subid aquí el PDF o las fotos de cada página. Se guarda en el móvil de los 3 y se puede ver sin cobertura en el desierto. Abrid la app con cobertura después de subirlo para que se descargue.</div>
+  <form class="add" id="fRb">
+    <select id="rbStage" aria-label="Etapa"></select>
+    <input id="rbTitle" placeholder="Título (ej. Roadbook etapa 3)" style="flex:2 1 200px">
+    <input id="rbFile" type="file" accept="application/pdf,image/*" multiple aria-label="Archivos del roadbook" required>
+    <button id="rbBtn">Subir</button>
+  </form>
+  <p class="note" id="rbMsg"></p>
+  <h3>Notas de navegación</h3>
+  <form class="add" id="fRn">
+    <select id="rnStage" aria-label="Etapa de la nota"></select>
+    <input id="rnText" placeholder="Ej. km 42: CAP 135, cuidado con el oued" required style="flex:3 1 260px">
+    <button>Añadir nota</button>
+  </form>
+  <div id="rbList"></div>
+</section>
+
+<section id="tareas">
+  <h2>Tareas antes del raid</h2>
+  <form class="add" id="fTask">
+    <input id="tTitle" placeholder="Nueva tarea" required style="flex:2 1 220px">
+    <select id="tCat"></select>
+    <select id="tWho"></select>
+    <input id="tDue" type="month" aria-label="Fecha límite">
+    <button>Añadir</button>
+  </form>
+  <div class="filters" id="tFilt"></div>
+  <p class="note" id="tSum"></p>
+  <div id="tList"></div>
+</section>
+
+<section id="gastos">
+  <h2>Gastos del equipo</h2>
+  <div class="grid">
+    <div class="card"><div class="note">Gastado</div><div class="big" id="gSpent">0 €</div><div class="note" id="gOf"></div></div>
+    <div class="card"><div class="note">Por persona (a partes iguales)</div><div class="big" id="gPer">0 €</div><div class="note" id="gPerB"></div></div>
+    <div class="card"><h3>Quién debe a quién</h3><div id="gBal" class="note"></div></div>
+  </div>
+  <h3>Presupuesto por partida</h3>
+  <p class="note">Toca una cifra para cambiar el presupuesto de esa partida.</p>
+  <div id="gCats"></div>
+  <h3>Apuntar un gasto</h3>
+  <form class="add" id="fExp">
+    <input id="eTitle" placeholder="Concepto" required style="flex:2 1 200px">
+    <input id="eAmt" type="number" step="0.01" min="0" placeholder="Importe €" required style="width:130px">
+    <select id="eCat"></select>
+    <select id="eWho"></select>
+    <button>Apuntar</button>
+  </form>
+  <table class="stack"><thead><tr><th>Fecha</th><th>Concepto</th><th>Partida</th><th>Pagó</th><th>Importe</th><th></th></tr></thead><tbody id="eList"></tbody></table>
+</section>
+
+<section id="material">
+  <h2>Material y accesorios</h2>
+  <p class="note">Lo obligatorio viene de las normas del raid. El resto es lo recomendado para un coche que no lo trae de serie. Cambia el estado según vayáis consiguiendo cada cosa.</p>
+  <form class="add" id="fGear">
+    <input id="gName" placeholder="Nuevo artículo" required style="flex:2 1 200px">
+    <select id="gGrp"></select>
+    <input id="gCost" type="number" min="0" placeholder="Coste €" style="width:110px">
+    <button>Añadir</button>
+  </form>
+  <div class="filters" id="mFilt"></div>
+  <p class="note" id="mSum"></p>
+  <div id="mList"></div>
+</section>
+
+<section id="turnos">
+  <h2>Turnos: los 3 hacéis de todo</h2>
+  <p>Cada etapa se parte en mañana y tarde. Así cada uno pilota, navega y va de copiloto libre el mismo número de veces, y nadie navega dos tramos seguidos.</p>
+  <form class="add" id="fNames">
+    <input id="n0" placeholder="Persona 1" aria-label="Persona 1">
+    <input id="n1" placeholder="Persona 2" aria-label="Persona 2">
+    <input id="n2" placeholder="Persona 3" aria-label="Persona 3">
+    <button>Guardar nombres</button>
+  </form>
+  <div class="scroll"><table id="rota"></table></div>
+  <h3>Qué hace cada rol</h3>
+  <div class="grid" id="roles"></div>
+</section>
+
+<section id="mecanica">
+  <h2>Mecánica rápida en pista</h2>
+  <div class="warn"><b>Coche:</b> <span id="carName">sin decidir</span>. Esta guía sirve para cualquier coche. Cuando tengáis el vuestro, se añaden sus averías típicas, las medidas y los recambios concretos.</div>
+  <form class="add" id="fCar">
+    <input id="carIn" placeholder="Modelo del coche (ej. Montero 2.5 TDI 1998)" style="flex:1 1 280px">
+    <button>Guardar coche</button>
+  </form>
+  <div id="mech"></div>
+  <h3>Herramientas y recambios a llevar</h3>
+  <div class="grid" id="kit"></div>
+</section>
+
+<section id="extras">
+  <h2>Cosas que se suelen olvidar</h2>
+  <div class="card" style="margin-bottom:14px"><h3>Tu cuenta</h3>
+    <form class="add" id="fPass" style="margin:0 0 8px">
+      <input id="pNew" type="password" placeholder="Nueva contraseña (mín. 8)" autocomplete="new-password" minlength="8" required style="flex:1 1 220px" aria-label="Nueva contraseña">
+      <button>Cambiar contraseña</button>
+    </form>
+    <p class="note" id="pMsg"></p>
+    <button type="button" class="ghost" id="logout">Cerrar sesión en este móvil</button></div>
+  <div class="grid" id="tips"></div>
+</section>
+
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"))</script>
+</body>
+</html>
