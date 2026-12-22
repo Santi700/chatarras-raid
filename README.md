@@ -13,7 +13,7 @@ Dirección de la app: https://santi700.github.io/chatarras-raid/
    Para quitar a alguien: `delete from public.members where email = 'email@ejemplo.com';`
 3. **Authentication > Sign In / Providers > Email**: desactiva *Allow new users to sign up*, para que nadie pueda crearse cuenta.
 4. **Cuentas**: en *Authentication > Users > Add user > Create new user*, crea cada cuenta con email y una contraseña provisional, y marca *Auto Confirm User*.
-   Cada uno puede cambiar su contraseña dentro de la app, en la pestaña Extras.
+   Cada uno puede cambiar su contraseña dentro de la app, en Más > Ajustes.
    Para que vea los datos, su email también tiene que estar en la tabla `members` (paso 2).
 5. **Project Settings > API**: copia *Project URL* y *anon public key* en `config.js`.
 6. **GitHub Pages**: Settings > Pages > Deploy from branch > `main` / root.
