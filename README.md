@@ -3,6 +3,8 @@
 App instalable (PWA) para los 3 del equipo: etapas, roadbook, tareas, gastos, material, turnos y mecánica rápida.
 Funciona sin cobertura y es gratis: código en GitHub Pages y datos en Supabase (plan Free, sin tarjeta).
 
+Dirección de la app: https://santi700.github.io/chatarras-raid/
+
 ## Puesta en marcha (una sola vez)
 
 1. **Supabase**: crea un proyecto en https://supabase.com (región Europa).
