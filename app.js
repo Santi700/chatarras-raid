@@ -34,7 +34,7 @@ const LOGI=[
  ['Documentos de cada persona',['Pasaporte en vigor, mejor con al menos 6 meses de validez.','Carné de conducir. El permiso internacional es barato y evita líos.','Tarjeta sanitaria europea (allí no sirve, pero sí a la vuelta) y el seguro de viaje del raid.']],
  ['Documentos del coche',['Permiso de circulación, ficha técnica con las plazas e ITV en vigor.','Seguro con cobertura en Marruecos ("MA" en la carta verde) y grúa en asfalto.','Si el coche no está a vuestro nombre, una cesión validada por el consulado marroquí.']],
  ['Frontera',['La importación temporal del coche queda registrada en el pasaporte del conductor.','El coche tiene que salir con vosotros aunque esté roto. No se puede abandonar.','Se puede rellenar el formulario D16TER antes de llegar. No llevéis dron, porque se requisa.']],
- ['Dinero y comunicaciones',['Llevad efectivo en euros y cambiadlo a dírhams allí. Hay cajeros en las ciudades, no en el desierto.','Marruecos no tiene roaming europeo: comprad una SIM marroquí (Maroc Telecom o Orange) en el puerto.','Dos móviles con la app del raid (Android 10 o superior) y un mapa Michelin en papel.']]
+ ['Dinero y comunicaciones',['Llevad efectivo en euros y cambiadlo a dírhams allí. Hay cajeros en las ciudades, no en el desierto.','Marruecos no tiene roaming europeo: comprad una SIM marroquí (Maroc Telecom o Orange) en el puerto.','Ojo con iPhone: la organización pide dos dispositivos con su app y dice Android 10 o superior. Preguntadles si ya hay versión para iPhone; si no, comprad una tablet Android barata (recomiendan tablet). Y un mapa Michelin en papel.']]
 ];
 const ROLES=[
  ['Piloto','Conduce, decide la línea en la pista y vigila temperatura y ruidos. No mira el móvil.'],

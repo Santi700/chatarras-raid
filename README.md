@@ -20,8 +20,7 @@ Dirección de la app: https://santi700.github.io/chatarras-raid/
 
 ## Instalar en el móvil
 
-- **iPhone**: abre el enlace en Safari > Compartir > *Añadir a pantalla de inicio*.
-- **Android**: abre el enlace en Chrome > menú > *Instalar app*.
+En el iPhone, abre el enlace en **Safari** (no en Chrome), pulsa Compartir > *Añadir a pantalla de inicio* y abre la app desde el icono nuevo.
 
 Entra con tu email y tu contraseña. La sesión se queda guardada en el móvil.
 
