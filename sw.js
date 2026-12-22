@@ -1,5 +1,5 @@
 // Guarda la app en el móvil para que abra sin cobertura.
-const CACHE = 'chatarras-v4';
+const CACHE = 'chatarras-v5';
 const SHELL = ['./', 'index.html', 'app.js', 'config.js', 'vendor/supabase.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 

@@ -4,8 +4,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{maximumFractionDigits:0})+' €';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-const IC={raid:'<path d="M3 20l6-14 4 8 3-5 5 11z"/>',roadbook:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',tareas:'<path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M4 20h16"/>',gastos:'<circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/>',material:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',turnos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 16.5l5.4-3M19.5 16.5l-5.4-3"/>',mecanica:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4l3.1 3.1 5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',extras:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
-const TABS=[['raid','Inicio'],['roadbook','Roadbook'],['tareas','Tareas'],['gastos','Gastos'],['material','Material'],['turnos','Pilotos'],['mecanica','Mecánica'],['extras','Extras']];
+const IC={info:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',raid:'<path d="M3 20l6-14 4 8 3-5 5 11z"/>',roadbook:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',tareas:'<path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M4 20h16"/>',gastos:'<circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/>',material:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',turnos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 16.5l5.4-3M19.5 16.5l-5.4-3"/>',mecanica:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4l3.1 3.1 5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',extras:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const TABS=[['raid','Inicio'],['info','El raid'],['roadbook','Roadbook'],['tareas','Tareas'],['material','Material'],['gastos','Gastos'],['turnos','Pilotos'],['mecanica','Mecánica'],['extras','Olvidos'],['ajustes','Ajustes'],['mas','Más']];
+const MOBILE=['raid','roadbook','tareas','material','mas'];
 const TCATS=['Inscripción','Coche','Documentación','Material','Logística','Formación','Solidario'];
 const GGRPS=['Obligatorio','Recuperación','Coche','Navegación','Camping','Personal','Solidario'];
 const STATES=['Falta','Comprar','Tenemos','Cargado'];
@@ -81,7 +82,7 @@ let tasks=[], exps=[], gear=[];
 let tF='Pendientes', mF='Todo';
 
 // ---------- static render ----------
-$('tabs').innerHTML=TABS.map(([h,l])=>`<a href="#${h}" data-h="${h}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[h]}</svg>${l}</a>`).join('');
+$('tabs').innerHTML=TABS.map(([h,l])=>`<a href="#${h}" data-h="${h}" class="${h==='mas'?'m':MOBILE.includes(h)?'':'x'}"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[h]}</svg>${l}</a>`).join('');
 $('facts').innerHTML=FACTS.map(([t,d])=>`<div class="card"><h3>${t}</h3>${d}</div>`).join('');
 $('stages').innerHTML=STAGES.map(([n,d,r,txt,tags])=>`<div class="stage"><div><div class="n">${n}</div><div class="d">${d}</div></div><div><b>${r}</b><br>${txt}<br>${tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></div>`).join('');
 $('logi').innerHTML=LOGI.map(([t,l])=>`<div class="card"><h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
@@ -97,6 +98,9 @@ function countdown(){
   const d=new Date(2027,9,29,8,0,0)-new Date();
   const days=Math.max(0,Math.floor(d/864e5));
   const done=tasks.filter(t=>t.done).length;
+  const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const nx=tasks.filter(t=>!t.done).sort((a,b)=>String(a.due||'9').localeCompare(String(b.due||'9'))).slice(0,3);
+  if($('next'))$('next').innerHTML=nx.length?'<ul>'+nx.map(t=>`<li><span>${esc(t.title)}</span><span class="tag" style="${t.due&&t.due<ym?'color:var(--bad)':''}">${t.due?esc(fmtMonth(t.due)):'Sin fecha'}</span></li>`).join('')+'</ul><a class="more" href="#tareas">Ver todas las tareas</a>':'<p class="note">No hay tareas pendientes. Entra con tu cuenta para ver las del equipo.</p>';
   $('count').innerHTML=`<div><b>${days}</b><span>días para salir</span></div><div><b>${done}/${tasks.length}</b><span>tareas hechas</span></div><div><b>${gear.filter(g=>g.state==='Cargado'||g.state==='Tenemos').length}/${gear.length}</b><span>material listo</span></div>`;
 }
 function route(){
@@ -105,9 +109,9 @@ function route(){
   if(h.startsWith('raid-'))setTimeout(()=>document.getElementById(h)?.scrollIntoView(),0);
   document.body.dataset.tab=ok;
   document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===ok));
-  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.h===ok));
+  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.h===ok||(a.dataset.h==='mas'&&!MOBILE.includes(ok)&&innerWidth<=760)));
 }
-addEventListener('hashchange',()=>{route();const h=location.hash.slice(1);if(!h.startsWith('raid-')&&innerWidth>760)scrollTo(0,document.querySelector('nav').offsetTop)});route();
+addEventListener('hashchange',()=>{route();const h=location.hash.slice(1);if(!h.startsWith('raid-'))setTimeout(()=>scrollTo(0,innerWidth>760?document.querySelector('nav').offsetTop:0),0)});route();if(location.hash&&!location.hash.startsWith('#raid-'))setTimeout(()=>scrollTo(0,0),0);
 
 function whoOpts(sel,withAll){
   const o=(withAll?['Todos']:[]).concat(cfg.names);
