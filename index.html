@@ -113,6 +113,8 @@ body:not([data-tab=raid]) header{min-height:0}
 body:not([data-tab=raid]) header .wrap{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:14px}
 body:not([data-tab=raid]) header h1{font-size:28px;max-width:none}
 body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=raid]) .count{display:none}
+.psel{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}
+#mPers button{font-size:16px;min-height:36px;padding:4px 14px}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <div id="login" hidden>
@@ -251,7 +253,7 @@ body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=ra
 
 <section id="material">
   <h2>Material y accesorios</h2>
-  <p class="note">Lo obligatorio viene de las normas del raid. El resto es lo recomendado para un coche que no lo trae de serie. Cambia el estado según vayáis consiguiendo cada cosa.</p>
+  <p class="note">Lo obligatorio viene de las normas del raid. El resto es lo recomendado para un coche que no lo trae de serie. Cambia el estado según vayáis consiguiendo cada cosa, y apunta quién la tiene y quién la lleva en el raid. Toca un nombre para ver solo lo suyo.</p>
   <form class="add" id="fGear">
     <input id="gName" placeholder="Nuevo artículo" required style="flex:2 1 200px">
     <select id="gGrp"></select>
@@ -259,6 +261,7 @@ body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=ra
     <button>Añadir</button>
   </form>
   <div class="filters" id="mFilt"></div>
+  <div class="filters" id="mPers" aria-label="Ver por persona"></div>
   <p class="note" id="mSum"></p>
   <div id="mList"></div>
 </section>

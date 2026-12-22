@@ -175,24 +175,37 @@ $('fExp').addEventListener('submit',e=>{e.preventDefault();
   $('eTitle').value='';$('eAmt').value='';});
 
 // ---------- material ----------
+let mP='';
+const PCODES=()=>[['','Nadie aún'],['p0',cfg.names[0]],['p1',cfg.names[1]],['p2',cfg.names[2]],['all','Cada uno el suyo']];
+const legacyWho=g=>{const i=cfg.names.indexOf(g.who);return i>=0?'p'+i:''};
+const gHas=g=>g.has!==undefined?g.has:legacyWho(g);
+const gCar=g=>g.carries||'';
+const pName=c=>(PCODES().find(x=>x[0]===c)||['',''])[1];
+function pSel(act,val,label){return `<label class="psel"><span>${label}</span><select data-act="${act}" aria-label="${label}">${PCODES().map(([c,n])=>`<option value="${c}"${c===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`}
 function renderGear(){
   const f=['Todo','Por conseguir',...GGRPS];
   $('mFilt').innerHTML=f.map(x=>`<button type="button" class="${x===mF?'on':''}" data-f="${x}">${x}</button>`).join('');
+  $('mPers').innerHTML=[['','Todos'],['p0',cfg.names[0]],['p1',cfg.names[1]],['p2',cfg.names[2]]].map(([c,n])=>`<button type="button" class="${c===mP?'on':''}" data-p="${c}">${esc(n)}</button>`).join('');
   let l=[...gear].sort((a,b)=>GGRPS.indexOf(a.grp)-GGRPS.indexOf(b.grp)||String(a.name).localeCompare(b.name));
   if(mF==='Por conseguir')l=l.filter(g=>g.state==='Falta'||g.state==='Comprar');else if(mF!=='Todo')l=l.filter(g=>g.grp===mF);
+  if(mP)l=l.filter(g=>[gHas(g),gCar(g)].some(v=>v===mP||v==='all'));
   const pend=gear.filter(g=>g.state==='Falta'||g.state==='Comprar');
-  $('mSum').textContent=`${pend.length} cosas por conseguir, con un coste estimado de ${eur(pend.reduce((s,g)=>s+(+g.cost||0),0))}.`;
+  let sum=`${pend.length} cosas por conseguir, con un coste estimado de ${eur(pend.reduce((s,g)=>s+(+g.cost||0),0))}.`;
+  if(mP){const n=pName(mP);sum=`${n} tiene ${gear.filter(g=>gHas(g)===mP).length} cosas y lleva ${gear.filter(g=>gCar(g)===mP).length} en su equipaje o coche.`}
+  $('mSum').textContent=sum;
   $('mList').innerHTML=l.map(g=>`<div class="row" data-id="${esc(g.id)}"><div class="t">${esc(g.name)}<br><span class="tag">${esc(g.grp)}</span>${g.cost?`<span class="tag">${eur(+g.cost)}</span>`:''}</div>
-    <select data-act="state" aria-label="Estado" style="${g.state==='Falta'?'color:var(--bad)':g.state==='Cargado'?'color:var(--ok)':''}">${STATES.map(s=>`<option${s===g.state?' selected':''}>${s}</option>`).join('')}</select>
-    <select data-act="who" aria-label="Quién lo consigue">${whoOpts(g.who||'Todos',true)}</select>
+    <label class="psel"><span>Estado</span><select data-act="state" aria-label="Estado" style="${g.state==='Falta'?'color:var(--bad)':g.state==='Cargado'?'color:var(--ok)':''}">${STATES.map(s=>`<option${s===g.state?' selected':''}>${s}</option>`).join('')}</select></label>
+    ${pSel('has',gHas(g),'Quién lo tiene')}
+    ${pSel('carries',gCar(g),'Quién lo lleva')}
     <button class="ghost" data-act="del">Borrar</button></div>`).join('')||'<p class="note">Nada en esta vista.</p>';
   countdown();
 }
 $('mFilt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mF=b.dataset.f;renderGear()}});
-$('mList').addEventListener('change',e=>{const r=e.target.closest('.row');if(!r)return;const a=e.target.dataset.act;if(a==='state'||a==='who')save('gear',r.dataset.id,{[a]:e.target.value})});
+$('mPers').addEventListener('click',e=>{const b=e.target.closest('button');if(b){mP=b.dataset.p;renderGear()}});
+$('mList').addEventListener('change',e=>{const r=e.target.closest('.row');if(!r)return;const a=e.target.dataset.act;if(a==='state'||a==='has'||a==='carries')save('gear',r.dataset.id,{[a]:e.target.value})});
 $('mList').addEventListener('click',e=>{if(e.target.dataset.act!=='del')return;askDel('gear',e.target.closest('.row').dataset.id,e.target)});
 $('fGear').addEventListener('submit',e=>{e.preventDefault();
-  save('gear',uid(),{name:$('gName').value.trim(),grp:$('gGrp').value,cost:+$('gCost').value||0,state:'Falta',who:'Todos'},true);
+  save('gear',uid(),{name:$('gName').value.trim(),grp:$('gGrp').value,cost:+$('gCost').value||0,state:'Falta',has:'',carries:''},true);
   $('gName').value='';$('gCost').value='';});
 
 // ---------- turnos ----------
