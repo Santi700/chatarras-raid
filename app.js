@@ -261,6 +261,25 @@ $('fRb').addEventListener('submit',async e=>{e.preventDefault();
   $('rbMsg').textContent='Subido. Ya lo tienen los 3.';$('rbBtn').disabled=false;$('rbFile').value='';$('rbTitle').value='';});
 $('fRn').addEventListener('submit',e=>{e.preventDefault();save('roadbook',uid(),{kind:'note',stage:$('rnStage').value,text:$('rnText').value.trim(),created:Date.now()},true);$('rnText').value='';});
 
+// ---------- apariencia ----------
+const ACC=[['#e2461c','Naranja rally'],['#c8102e','Rojo'],['#e8a24a','Arena'],['#1f6feb','Azul'],['#1d9a6c','Verde'],['#7b3fe4','Morado'],['#16120e','Negro']];
+let theme=lsGet0('raid-theme',{mode:'dark',accent:ACC[0][0]});
+function lsGet0(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(_){return d}}
+function applyTheme(){const r=document.documentElement;
+  if(theme.mode==='light')r.dataset.theme='light';else delete r.dataset.theme;
+  let acc=theme.accent;if(acc==='#16120e'&&theme.mode!=='light')acc='#f5ede2';
+  r.style.setProperty('--fire',acc);r.style.setProperty('--blue',acc);
+  try{localStorage.setItem('raid-theme',JSON.stringify(theme))}catch(_){}
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content',theme.mode==='light'?'#ffffff':'#100e0c');
+  document.querySelectorAll('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===(theme.mode||'dark')));
+  $('accSw').innerHTML=ACC.map(([c,n])=>`<button type="button" data-acc="${c}" aria-label="${n}" title="${n}" class="${c===theme.accent?'on':''}" style="background:${c}"></button>`).join('');
+  $('accName').textContent='Color: '+((ACC.find(x=>x[0]===theme.accent)||ACC[0])[1]);
+}
+$('modeSeg').addEventListener('click',e=>{const m=e.target.dataset.mode;if(m){theme.mode=m;applyTheme()}});
+$('accSw').addEventListener('click',e=>{const c=e.target.dataset.acc;if(c){theme.accent=c;applyTheme()}});
+$('themeBtn').addEventListener('click',()=>{theme.mode=theme.mode==='light'?'dark':'light';applyTheme()});
+applyTheme();
+
 // ---------- datos (Supabase + caché en el móvil) ----------
 const st=t=>$('status').textContent=t;
 const online=()=>navigator.onLine!==false;

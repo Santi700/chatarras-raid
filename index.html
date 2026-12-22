@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Chatarras Raid 2027</title>
+<script>try{const t=JSON.parse(localStorage.getItem('raid-theme')||'{}');if(t.mode==='light')document.documentElement.dataset.theme='light';if(t.accent){document.documentElement.style.setProperty('--fire',t.accent);document.documentElement.style.setProperty('--blue',t.accent)}}catch(_){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#100e0c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +17,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#100e0c;--card:#1b1815;--card2:#25201b;--ink:#f5ede2;--mute:#b5a896;--sand:#e8a24a;--fire:#e2461c;--sand2:#3a2a18;--blue:#ff7a3d;--line:#352d25;--ok:#7bd88f;--bad:#ff6b57}
-:root[data-theme=light]{color-scheme:light;--bg:#f4ece0;--card:#fff;--card2:#fbf4ea;--ink:#16120e;--mute:#6a5e50;--sand2:#f5dcb8;--line:#e2d4c0;--blue:#c2360f;--ok:#227a3e;--bad:#b3261e}
+:root{--nav:#0b0a09;--navln:#2a231c;--navink:#bfb2a2;--sandtxt:#e8a24a}
+:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--card:#ffffff;--card2:#f7f3ee;--ink:#16120e;--mute:#5f5549;--sand2:#f5dcb8;--line:#e6ded3;--ok:#227a3e;--bad:#b3261e;--nav:#ffffff;--navln:#e6ded3;--navink:#6a5e50;--sandtxt:#9a5512}
+:root[data-theme=light] .filters button:not(.on){background:#ece6de;color:#16120e}
+:root[data-theme=light] .card{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+:root[data-theme=light] #login{background:rgba(255,255,255,.94)}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0 14px}
+.swatches button{width:48px;height:48px;padding:0;border-radius:50%;border:3px solid transparent;min-height:0}
+.swatches button.on{border-color:var(--ink)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.seg button{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+.seg button.on{background:var(--fire);color:#fff;border-color:var(--fire)}
+#themeBtn{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;z-index:2;width:44px;height:44px;padding:0;border-radius:50%;background:rgba(16,14,12,.55);display:flex;align-items:center;justify-content:center}
+#themeBtn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;margin:0 0 .4em;letter-spacing:.01em}
@@ -34,12 +47,12 @@ header p{font-size:18px;max-width:46ch;margin:.2em 0;text-shadow:0 2px 10px rgba
 .count b{display:block;font:40px/1 Anton,sans-serif}
 .count span{font:italic 600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
 #status{font-size:13px;opacity:.85;margin-top:8px}
-nav{position:sticky;top:0;z-index:10;background:#0b0a09;border-bottom:1px solid #2a231c}
+nav{position:sticky;top:0;z-index:10;background:var(--nav);border-bottom:1px solid var(--navln)}
 nav .wrap{display:flex;gap:2px;overflow-x:auto;padding:4px 16px}
-nav a{flex:none;color:#bfb2a2;text-decoration:none;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font:600 13px Barlow,sans-serif}
+nav a{flex:none;color:var(--navink);text-decoration:none;padding:8px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;font:600 13px Barlow,sans-serif}
 nav a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav a.on{color:var(--fire)}
-@media(max-width:760px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid #2a231c;border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}nav .wrap{justify-content:space-between;padding:2px 4px}nav a{padding:6px 8px}}
+@media(max-width:760px){nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-top:1px solid var(--navln);border-bottom:0;padding-bottom:env(safe-area-inset-bottom)}nav .wrap{justify-content:space-between;padding:2px 4px}nav a{padding:6px 8px}}
 main{padding:28px 0 60px}
 section{display:none}section.on{display:block}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px;margin:0 0 24px}
@@ -55,13 +68,13 @@ section{display:none}section.on{display:block}
 .t7{background:linear-gradient(135deg,#e2461c,#7d1f0a)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
-.card h3{margin-top:0;color:var(--sand)}
+.card h3{margin-top:0;color:var(--sandtxt)}
 .note{font-size:14px;color:var(--mute)}
 .warn{background:var(--card2);border-left:5px solid var(--fire);padding:12px 16px;margin:14px 0}
 svg.map{width:100%;height:auto;display:block}
 .stage{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .stage .n{font:34px/1 Anton,sans-serif;color:var(--fire);text-transform:uppercase}
-.stage .d{font:italic 600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
+.stage .d{font:italic 600 15px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sandtxt)}
 .stage b{font:21px Anton,sans-serif;text-transform:uppercase;font-weight:400}
 .tag{display:inline-block;font:italic 600 13px "Barlow Condensed",sans-serif;text-transform:uppercase;padding:2px 10px;background:var(--card2);border:1px solid var(--line);margin:6px 4px 0 0;border-radius:3px}
 form.add{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
@@ -82,7 +95,7 @@ button.ghost{background:transparent;color:var(--mute);border:1px solid var(--lin
 .bar i.over{background:var(--bad)}
 .big{font:clamp(36px,6vw,56px)/1 Anton,sans-serif;color:var(--fire)}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font:italic 600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sand)}
+th{font:italic 600 14px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--sandtxt)}
 details{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--sand);border-radius:4px;padding:12px 16px;margin:8px 0}
 details[open]{border-left-color:var(--fire)}
 summary{font:20px Anton,sans-serif;text-transform:uppercase;cursor:pointer;min-height:28px}
@@ -113,6 +126,7 @@ body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=ra
   </form>
 </div>
 <header>
+<button type="button" id="themeBtn" aria-label="Cambiar entre fondo oscuro y blanco"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
 <svg class="sky" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
 <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1a12"/><stop offset=".45" stop-color="#b4552a"/><stop offset=".75" stop-color="#f0a85a"/></linearGradient>
@@ -277,6 +291,11 @@ body:not([data-tab=raid]) header p:not(.kick):not(#status),body:not([data-tab=ra
 
 <section id="extras">
   <h2>Cosas que se suelen olvidar</h2>
+  <div class="card" style="margin-bottom:14px"><h3>Apariencia</h3>
+    <p class="note">Se guarda en este móvil. Puedes cambiarlo cuando quieras, también con el botón del sol de arriba.</p>
+    <div class="seg" id="modeSeg"><button type="button" data-mode="dark">Fondo oscuro</button><button type="button" data-mode="light">Fondo blanco</button></div>
+    <div class="swatches" id="accSw"></div>
+    <p class="note" id="accName"></p></div>
   <div class="card" style="margin-bottom:14px"><h3>Tu cuenta</h3>
     <form class="add" id="fPass" style="margin:0 0 8px">
       <input id="pNew" type="password" placeholder="Nueva contraseña (mín. 8)" autocomplete="new-password" minlength="8" required style="flex:1 1 220px" aria-label="Nueva contraseña">
