@@ -232,39 +232,53 @@ $('fNames').addEventListener('submit',e=>{e.preventDefault();const n=[0,1,2].map
 
 // ---------- coches candidatos ----------
 let cars=[];
-const YQ=[['Averías comunes','averías comunes'],['Problemas típicos','problemas típicos fallos'],['Distribución','cambio correa distribución'],['Mantenimiento','mantenimiento filtros aceite'],['Gasoil e inyectores','inyectores filtro gasoil fallo'],['Off road y 4x4','off road 4x4 preparación']];
+// Búsquedas de YouTube afinadas al coche: marca y modelo entre comillas, motor exacto, año o generación
+// y exclusión de modelos modernos, para que no salgan vídeos de otras versiones.
+const YQ=[['Averías comunes','averías comunes'],['Problemas típicos','problemas fallos'],['Distribución','correa distribución'],['Mantenimiento','mantenimiento'],['Gasoil e inyectores','inyectores'],['Off road y 4x4','off road'],['En inglés','common problems']];
+const ENG=/\b(\d[.,]\d)\s*(?:l\s*)?((?:td[iv]?\d?|hdi|tdci|crdi|dci|did|di-d|d-4d|cdi|jtd|tdv6|tdv8|td|d|tdi|vvt-?i|16v|8v|turbo)\b)?/i;
+function carQ(c,topic){
+  let m=String(c.model||'').replace(/\b([35])\s*p(uertas)?\b|\bcorto\b|\blargo\b|\b(19|20)\d\d\b/gi,' ').replace(/\s+/g,' ').trim();
+  const e=m.match(ENG);let base=m,eng='';
+  if(e){base=m.slice(0,e.index).trim();eng=(e[1].replace(',','.')+(e[2]?' '+e[2]:'')).trim();}
+  const parts=[];if(base)parts.push('"'+base+'"');if(eng)parts.push('"'+eng+'"');
+  if(c.gen)parts.push('"'+String(c.gen).trim()+'"');else if(+c.year)parts.push(String(c.year));
+  parts.push(topic);
+  const y=+c.year;if(y&&y<=2012){const ex=[];for(let k=2015;k<=2026;k+=3)ex.push('-'+k);parts.push(...ex,'-hybrid','-híbrido','-mild')}
+  return parts.join(' ');
+}
 const ytLink=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
 function rule(c){const y=+c.year;if(!y)return ['','Pon el año de 1ª matriculación para comprobar la norma.'];const lim=c.kind==='4x4'?2005:2009;
   return y<=lim?['ok',`Cumple la norma: ${c.kind==='4x4'?'todoterreno':'turismo o furgoneta'} matriculado en ${y} (límite ${lim}).`]:['bad',`No cumple: un ${c.kind==='4x4'?'todoterreno':'turismo'} tiene que estar matriculado en ${lim} o antes.`]}
 function renderCars(){
   if(!$('carList'))return;
-  if($('carList').contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA'){fetchVideos();return}
+  if($('carList').contains(document.activeElement)&&/TEXTAREA|INPUT/.test(document.activeElement.tagName)){fetchVideos();return}
   const l=[...cars].sort((a,b)=>(b.id===cfg.carId)-(a.id===cfg.carId)||(b.created||0)-(a.created||0));
   $('carList').innerHTML=l.length?l.map(c=>{const [k,t]=rule(c),chosen=c.id===cfg.carId;
     const vids=Array.isArray(c.videos)&&c.videos.length?`<div class="vids">${c.videos.slice(0,6).map(v=>`<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" loading="lazy"><span>${esc(v.title)}</span></a>`).join('')}</div>`:'';
     return `<div class="card car${chosen?' chosen':''}" data-id="${esc(c.id)}">
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h3 style="margin:0">${esc(c.model)}</h3>${chosen?'<span class="tag" style="background:var(--fire);color:#fff;border-color:var(--fire)">Nuestro coche</span>':''}</div>
-      <p class="note" style="margin:.3em 0">${[c.year?'Año '+esc(c.year):'',c.kind==='4x4'?'Todoterreno':'Turismo o furgoneta',c.price?eur(+c.price):''].filter(Boolean).join(' · ')}${c.url&&/^https:\/\//.test(c.url)?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Ver anuncio</a>`:''}</p>
+      <p class="note" style="margin:.3em 0">${[c.year?'Año '+esc(c.year):'',c.gen?esc(c.gen):'',c.kind==='4x4'?'Todoterreno':'Turismo o furgoneta',c.price?eur(+c.price):''].filter(Boolean).join(' · ')}${c.url&&/^https:\/\//.test(c.url)?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Ver anuncio</a>`:''}</p>
       <p style="margin:.3em 0;color:${k==='ok'?'var(--ok)':k==='bad'?'var(--bad)':'var(--mute)'}"><b>${esc(t)}</b></p>
       <h3 style="font-size:18px">Vídeos de averías y soluciones</h3>
-      ${vids}<div class="ylinks">${YQ.map(([lab,q])=>`<a href="${ytLink(c.model+' '+q)}" target="_blank" rel="noopener">${lab}</a>`).join('')}</div>
+      ${vids}<div class="ylinks">${YQ.map(([lab,q])=>`<a href="${ytLink(carQ(c,q))}" target="_blank" rel="noopener">${lab}</a>`).join('')}</div><p class="note" style="margin:6px 0 0">Busca: ${esc(carQ(c,'…'))}</p><div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><label class="psel" style="flex:1 1 160px"><span>Generación o código (afina los vídeos)</span><input data-act="gen" value="${esc(c.gen||'')}" placeholder="ej. 1ª generación, ET/TA, J20"></label><label class="psel" style="width:130px"><span>Año</span><input data-act="year" inputmode="numeric" maxlength="4" value="${esc(c.year||'')}"></label></div>
       <label class="psel" style="margin-top:12px"><span>Notas de este coche (averías vistas, dudas, precio pactado…)</span><textarea data-act="notes" rows="3">${esc(c.notes||'')}</textarea></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${chosen?'<button type="button" class="ghost" data-act="unchoose">Ya no es el elegido</button>':'<button type="button" data-act="choose">Es el nuestro</button>'}<button type="button" class="ghost" data-act="del">Borrar</button></div>
     </div>`}).join(''):'<p class="note">Aún no hay coches. Apunta el primero arriba.</p>';
   fetchVideos();
 }
 $('fCarAdd').addEventListener('submit',e=>{e.preventDefault();const m=$('cModel').value.trim();if(!m)return;
-  save('cars',uid(),{model:m,year:$('cYear').value.trim(),kind:$('cKind').value,price:+$('cPrice').value||0,url:$('cUrl').value.trim(),notes:'',created:Date.now()},true);
-  ['cModel','cYear','cPrice','cUrl'].forEach(i=>$(i).value='');});
+  save('cars',uid(),{model:m,gen:$('cGen').value.trim(),year:$('cYear').value.trim(),kind:$('cKind').value,price:+$('cPrice').value||0,url:$('cUrl').value.trim(),notes:'',created:Date.now()},true);
+  ['cModel','cGen','cYear','cPrice','cUrl'].forEach(i=>$(i).value='');});
 $('carList').addEventListener('click',e=>{const a=e.target.dataset.act;if(!a)return;const id=e.target.closest('.car').dataset.id,c=cars.find(x=>x.id===id);if(!c)return;
   if(a==='choose')saveCfg({carId:id,car:c.model});if(a==='unchoose')saveCfg({carId:'',car:''});
   if(a==='del'){if(e.target.dataset.sure&&cfg.carId===id)saveCfg({carId:'',car:''});askDel('cars',id,e.target)}});
-$('carList').addEventListener('change',e=>{if(e.target.dataset.act!=='notes')return;save('cars',e.target.closest('.car').dataset.id,{notes:e.target.value})});
+$('carList').addEventListener('change',e=>{const k=e.target.dataset.act;if(!['notes','gen','year'].includes(k))return;const p={[k]:e.target.value.trim()};if(k!=='notes'&&(window.RAID_CONFIG||{}).youtubeKey)p.videos=null;save('cars',e.target.closest('.car').dataset.id,p)});
 // Vídeos con miniatura: solo si config.js tiene una clave gratis de YouTube. Se buscan una vez por coche y se guardan.
 const ytBusy=new Set();
 async function fetchVideos(){const key=(window.RAID_CONFIG||{}).youtubeKey;if(!key||!online()||!session)return;
   for(const c of cars){if(Array.isArray(c.videos)||ytBusy.has(c.id))continue;ytBusy.add(c.id);
-    try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&relevanceLanguage=es&q='+encodeURIComponent(c.model+' averías comunes solución')+'&key='+encodeURIComponent(key));
+    try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&relevanceLanguage=es&q='+encodeURIComponent(carQ(c,'averías'))+'&key='+encodeURIComponent(key));
       const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
       save('cars',c.id,{videos:(j.items||[]).map(it=>({id:it.id&&it.id.videoId,title:it.snippet&&it.snippet.title||''})).filter(v=>v.id)})}
     catch(err){st('No se pudieron buscar vídeos: '+(err&&err.message||err))}}}
