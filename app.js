@@ -4,8 +4,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const eur=n=>(Math.round(n*100)/100).toLocaleString('es-ES',{maximumFractionDigits:0})+' €';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-const IC={info:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',raid:'<path d="M3 20l6-14 4 8 3-5 5 11z"/>',roadbook:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',tareas:'<path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M4 20h16"/>',gastos:'<circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/>',material:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',turnos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 16.5l5.4-3M19.5 16.5l-5.4-3"/>',mecanica:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4l3.1 3.1 5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',extras:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
-const TABS=[['raid','Inicio'],['info','El raid'],['roadbook','Roadbook'],['tareas','Tareas'],['material','Material'],['gastos','Gastos'],['turnos','Pilotos'],['mecanica','Mecánica'],['extras','Olvidos'],['ajustes','Ajustes'],['mas','Más']];
+const IC={coches:'<path d="M3 15v-3l2-5h10l4 5h2v3z"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/>',info:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',ajustes:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',mas:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',raid:'<path d="M3 20l6-14 4 8 3-5 5 11z"/>',roadbook:'<path d="M5 3h11l3 3v15H5z"/><path d="M9 9h6M9 13h6M9 17h4"/>',tareas:'<path d="M4 6l2 2 4-4M4 13l2 2 4-4M13 6h7M13 13h7M4 20h16"/>',gastos:'<circle cx="12" cy="12" r="9"/><path d="M15 8.5a4 4 0 1 0 0 7M7 11h6M7 13.5h6"/>',material:'<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',turnos:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3v6.5M4.5 16.5l5.4-3M19.5 16.5l-5.4-3"/>',mecanica:'<path d="M14.5 6.5a4 4 0 0 0-5.3 5.2L3.5 17.4l3.1 3.1 5.7-5.7a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/>',extras:'<path d="M4 7h16M4 12h16M4 17h16"/>'};
+const TABS=[['raid','Inicio'],['info','El raid'],['roadbook','Roadbook'],['tareas','Tareas'],['material','Material'],['gastos','Gastos'],['turnos','Pilotos'],['coches','Coches'],['mecanica','Mecánica'],['extras','Olvidos'],['ajustes','Ajustes'],['mas','Más']];
 const MOBILE=['raid','roadbook','tareas','material','mas'];
 const TCATS=['Inscripción','Coche','Documentación','Material','Logística','Formación','Solidario'];
 const GGRPS=['Obligatorio','Recuperación','Coche','Navegación','Camping','Personal','Solidario'];
@@ -15,7 +15,7 @@ const DEFBUD={Coche:0,'Inscripción':2940,'Preparación':2000,Combustible:700,Ge
 
 const FACTS=[
  ['Fechas','29 oct al 5 nov de 2027. La vuelta del ferry es abierta.'],
- ['Precio','2.190 € coche y 2 personas, más 750 € la tercera. En total, 2.940 €.'],
+ ['Precio','2.190 € el coche con 2 personas. Si fuerais 3, la tercera suma 750 €.'],
  ['Incluye','Ferry de ida y vuelta, vivacs, seguro de RC y de viaje, asistencia mecánica en pista y médica.'],
  ['No incluye','Comidas, gasoil, peajes, material de acampada y el geolocalizador (unos 100 €).'],
  ['Coche','Turismo o furgoneta matriculado antes del 31/12/2009. Todoterreno, antes del 31/12/2005.'],
@@ -66,7 +66,7 @@ const TIPS=[
  ['Revisión médica','Medicación personal para dos semanas, suero oral, protector solar, cacao y antidiarreico. No hace falta ninguna vacuna obligatoria.'],
  ['Polvo y arena','Buff o pañuelo, gafas de sol, bolsas zip para el móvil y la cámara, y un filtro de aire de repuesto.'],
  ['Frío nocturno','En noviembre, en el Atlas y en el desierto se baja a 0–5 °C de noche. Sacos de 0 °C y forros polares.'],
- ['Agua de sobra','Son 10 L obligatorios. Llevad 20–30 L para los 3: beber, refrigerar el motor y lavarse.'],
+ ['Agua de sobra','Son 10 L obligatorios. Llevad 15–30 L entre todos: beber, refrigerar el motor y lavarse.'],
  ['Carga y orden','Todo atado con cinchas: en una pista rota, un bidón suelto es un proyectil. Lo pesado, abajo y entre los ejes.'],
  ['Energía','Un inversor o un power bank grande, cables de repuesto y un soporte firme para la tablet de navegación.'],
  ['Donaciones','10 kg de alimentos y 10 kg de material escolar como mínimo. Pelotas y ropa infantil se agradecen mucho. Repartid siempre con la organización.'],
@@ -77,7 +77,7 @@ const TIPS=[
 ];
 
 // ---------- state ----------
-let db=null, cfg={names:['Persona 1','Persona 2','Persona 3'],car:'',budgets:{}}, cfgVer=null;
+let db=null, cfg={names:['Persona 1','Persona 2','Persona 3'],active:null,car:'',carId:'',budgets:{}}, cfgVer=null;
 let tasks=[], exps=[], gear=[];
 let tF='Pendientes', mF='Todo';
 
@@ -113,17 +113,23 @@ function route(){
 }
 addEventListener('hashchange',()=>{route();const h=location.hash.slice(1);if(!h.startsWith('raid-'))setTimeout(()=>scrollTo(0,innerWidth>760?document.querySelector('nav').offsetTop:0),0)});route();if(location.hash&&!location.hash.startsWith('#raid-'))setTimeout(()=>scrollTo(0,0),0);
 
+// pilotos activos: por defecto los 3; si aún no se ha elegido y están Santi y Pablo, solo ellos
+function actFlags(){if(cfg.active)return cfg.active;const n=cfg.names.map(x=>String(x).toLowerCase());
+  if(n.some(x=>/santi/.test(x))&&n.some(x=>/pablo/.test(x)))return n.map(x=>/santi|pablo/.test(x));return [true,true,true]}
+const actIdx=()=>[0,1,2].filter(i=>actFlags()[i]);
+const actNames=()=>actIdx().map(i=>cfg.names[i]);
+const NP=()=>Math.max(1,actIdx().length);
 function whoOpts(sel,withAll){
-  const o=(withAll?['Todos']:[]).concat(cfg.names);
+  const o=(withAll?['Todos']:[]).concat(actNames());if(sel&&sel!=='Todos'&&!o.includes(sel))o.push(sel);
   return o.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('');
 }
 function renderNames(){
   $('tWho').innerHTML=whoOpts('Todos',true);
   $('eWho').innerHTML=whoOpts(cfg.names[0],false);
-  cfg.names.forEach((n,i)=>{if(document.activeElement!==$('n'+i))$('n'+i).value=n});
+  cfg.names.forEach((n,i)=>{if(document.activeElement!==$('n'+i))$('n'+i).value=n;$('a'+i).checked=!!actFlags()[i]});
+  const np=NP();document.querySelectorAll('.npil').forEach(e=>e.textContent=np===2?'los 2':np===1?'tú':'los 3');
   $('carName').textContent=cfg.car||'sin decidir';
-  if(document.activeElement!==$('carIn'))$('carIn').value=cfg.car||'';
-  renderRota();
+  renderRota();renderCars();
 }
 
 // ---------- tasks ----------
@@ -153,17 +159,18 @@ $('fTask').addEventListener('submit',e=>{e.preventDefault();const id=uid();
   $('tTitle').value='';$('tDue').value='';});
 
 // ---------- gastos ----------
-function budgets(){return Object.assign({},DEFBUD,cfg.budgets||{})}
+function budgets(){const n=NP(),d=Object.assign({},DEFBUD,{'Inscripción':2190+750*Math.max(0,n-2),Alojamiento:200*n,Comidas:300*n});return Object.assign(d,cfg.budgets||{})}
 function renderExp(){
   const B=budgets(),by={};exps.forEach(x=>by[x.cat]=(by[x.cat]||0)+(+x.amount||0));
   const spent=exps.reduce((s,x)=>s+(+x.amount||0),0),tot=Object.values(B).reduce((s,v)=>s+(+v||0),0);
   $('gSpent').textContent=eur(spent);$('gOf').textContent=`de ${eur(tot)} presupuestados${B.Coche?'':' (sin contar el coche)'}`;
-  $('gPer').textContent=eur(spent/3);$('gPerB').textContent=`Presupuesto: ${eur(tot/3)} por persona`;
-  const paid={};cfg.names.forEach(n=>paid[n]=0);exps.forEach(x=>{if(x.who in paid)paid[x.who]+=+x.amount||0});
-  const share=spent/3,bal=cfg.names.map(n=>[n,paid[n]-share]);
+  const np=NP(),AN=actNames();
+  $('gPer').textContent=eur(spent/np);$('gPerB').textContent=`Presupuesto: ${eur(tot/np)} por persona, entre ${np}`;
+  const paid={};AN.forEach(n=>paid[n]=0);exps.forEach(x=>{if(x.who in paid)paid[x.who]+=+x.amount||0;else if(x.who&&cfg.names.includes(x.who))paid[x.who]=(paid[x.who]||0)+(+x.amount||0)});
+  const share=spent/np,bal=Object.keys(paid).map(n=>[n,paid[n]-(AN.includes(n)?share:0)]);
   const deb=bal.filter(b=>b[1]<-0.5).map(b=>[b[0],-b[1]]),cre=bal.filter(b=>b[1]>0.5).map(b=>[b[0],b[1]]);
   const out=[];let i=0,j=0;while(i<deb.length&&j<cre.length){const m=Math.min(deb[i][1],cre[j][1]);out.push(`${esc(deb[i][0])} paga ${eur(m)} a ${esc(cre[j][0])}`);deb[i][1]-=m;cre[j][1]-=m;if(deb[i][1]<0.5)i++;if(cre[j][1]<0.5)j++}
-  $('gBal').innerHTML=(out.length?out.join('<br>'):'Estáis en paz.')+'<br><br>'+cfg.names.map(n=>`${esc(n)} ha pagado ${eur(paid[n])}`).join('<br>');
+  $('gBal').innerHTML=(out.length?out.join('<br>'):'Estáis en paz.')+'<br><br>'+Object.keys(paid).map(n=>`${esc(n)} ha pagado ${eur(paid[n])}`).join('<br>');
   $('gCats').innerHTML=ECATS.map(c=>{const b=+B[c]||0,s=by[c]||0;if(!b&&!s)return '';const p=b?Math.min(100,s/b*100):100;
     return `<div style="margin:10px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${c}</b><span>${eur(s)} de <button class="ghost" data-bud="${c}" aria-label="Cambiar presupuesto de ${c}">${b?eur(b):'sin presupuesto'}</button></span></div><div class="bar"><i class="${s>b&&b?'over':''}" style="width:${p}%"></i></div></div>`}).join('')+
     `<p class="note">${ECATS.filter(c=>!(+B[c])&&!by[c]).length?'Partidas sin presupuesto: '+ECATS.filter(c=>!(+B[c])&&!by[c]).map(c=>`<button class="ghost" data-bud="${c}">${c}</button>`).join(' '):''}</p>`;
@@ -180,16 +187,16 @@ $('fExp').addEventListener('submit',e=>{e.preventDefault();
 
 // ---------- material ----------
 let mP='';
-const PCODES=()=>[['','Nadie aún'],['p0',cfg.names[0]],['p1',cfg.names[1]],['p2',cfg.names[2]],['all','Cada uno el suyo']];
+const PCODES=()=>[['','Nadie aún'],...[0,1,2].map(i=>['p'+i,cfg.names[i]+(actFlags()[i]?'':' (fuera)'),actFlags()[i]]),['all','Cada uno el suyo']];
 const legacyWho=g=>{const i=cfg.names.indexOf(g.who);return i>=0?'p'+i:''};
 const gHas=g=>g.has!==undefined?g.has:legacyWho(g);
 const gCar=g=>g.carries||'';
 const pName=c=>(PCODES().find(x=>x[0]===c)||['',''])[1];
-function pSel(act,val,label){return `<label class="psel"><span>${label}</span><select data-act="${act}" aria-label="${label}">${PCODES().map(([c,n])=>`<option value="${c}"${c===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`}
+function pSel(act,val,label){return `<label class="psel"><span>${label}</span><select data-act="${act}" aria-label="${label}">${PCODES().filter(x=>x[2]!==false||x[0]===val).map(([c,n])=>`<option value="${c}"${c===val?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`}
 function renderGear(){
   const f=['Todo','Por conseguir',...GGRPS];
   $('mFilt').innerHTML=f.map(x=>`<button type="button" class="${x===mF?'on':''}" data-f="${x}">${x}</button>`).join('');
-  $('mPers').innerHTML=[['','Todos'],['p0',cfg.names[0]],['p1',cfg.names[1]],['p2',cfg.names[2]]].map(([c,n])=>`<button type="button" class="${c===mP?'on':''}" data-p="${c}">${esc(n)}</button>`).join('');
+  $('mPers').innerHTML=[['','Todos'],...actIdx().map(i=>['p'+i,cfg.names[i]])].map(([c,n])=>`<button type="button" class="${c===mP?'on':''}" data-p="${c}">${esc(n)}</button>`).join('');
   let l=[...gear].sort((a,b)=>GGRPS.indexOf(a.grp)-GGRPS.indexOf(b.grp)||String(a.name).localeCompare(b.name));
   if(mF==='Por conseguir')l=l.filter(g=>g.state==='Falta'||g.state==='Comprar');else if(mF!=='Todo')l=l.filter(g=>g.grp===mF);
   if(mP)l=l.filter(g=>[gHas(g),gCar(g)].some(v=>v===mP||v==='all'));
@@ -214,12 +221,53 @@ $('fGear').addEventListener('submit',e=>{e.preventDefault();
 
 // ---------- turnos ----------
 function renderRota(){
-  const N=cfg.names,rows=[];let k=0;
-  STAGES.slice(1,7).forEach(([n,d,r])=>{['Mañana','Tarde'].forEach(p=>{const s=k%3;rows.push([n+' · '+p,r,N[s],N[(s+1)%3],N[(s+2)%3]]);k++})});
-  $('rota').innerHTML='<thead><tr><th>Tramo</th><th>Recorrido</th><th>Piloto</th><th>Navegante</th><th>Libre</th></tr></thead><tbody>'+rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join('')+'</tbody>';
+  const N=actNames(),m=N.length,rows=[];let k=0;
+  STAGES.slice(1,7).forEach(([n,d,r])=>{['Mañana','Tarde'].forEach(p=>{rows.push([n+' · '+p,r,...N.map((_,j)=>N[(k+j)%m])]);k++})});
+  const H=['Piloto','Navegante','Libre'].slice(0,Math.max(1,m));
+  $('rota').innerHTML='<thead><tr><th>Tramo</th><th>Recorrido</th>'+H.map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(r[1])}</td>`+r.slice(2,2+H.length).map(x=>`<td>${esc(x)}</td>`).join('')+'</tr>').join('')+'</tbody>';
+  $('rotaTxt').textContent=m===2?'Cada etapa se parte en mañana y tarde. Os turnáis: quien pilota por la mañana navega por la tarde, y así los 2 hacéis 6 tramos de cada.':m===3?'Cada etapa se parte en mañana y tarde. Así cada uno pilota, navega y va de copiloto libre el mismo número de veces, y nadie navega dos tramos seguidos.':'Marca al menos a dos pilotos.';
+  $('roles').innerHTML=ROLES.slice(0,m===2?2:3).map(([t,d])=>`<div class="card"><h3>${t}</h3>${d}</div>`).join('')+(m===2?'<div class="card"><h3>Siendo 2</h3>El navegante hace también de fotógrafo y se ocupa del agua y la comida. En las dunas, quien navega baja a guiar.</div>':'');
 }
-$('fNames').addEventListener('submit',e=>{e.preventDefault();const n=[0,1,2].map(i=>$('n'+i).value.trim()||('Persona '+(i+1)));saveCfg({names:n})});
-$('fCar').addEventListener('submit',e=>{e.preventDefault();saveCfg({car:$('carIn').value.trim()})});
+$('fNames').addEventListener('submit',e=>{e.preventDefault();const n=[0,1,2].map(i=>$('n'+i).value.trim()||('Persona '+(i+1)));const act=[0,1,2].map(i=>$('a'+i).checked);saveCfg({names:n,active:act})});
+
+// ---------- coches candidatos ----------
+let cars=[];
+const YQ=[['Averías comunes','averías comunes'],['Problemas típicos','problemas típicos fallos'],['Distribución','cambio correa distribución'],['Mantenimiento','mantenimiento filtros aceite'],['Gasoil e inyectores','inyectores filtro gasoil fallo'],['Off road y 4x4','off road 4x4 preparación']];
+const ytLink=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+function rule(c){const y=+c.year;if(!y)return ['','Pon el año de 1ª matriculación para comprobar la norma.'];const lim=c.kind==='4x4'?2005:2009;
+  return y<=lim?['ok',`Cumple la norma: ${c.kind==='4x4'?'todoterreno':'turismo o furgoneta'} matriculado en ${y} (límite ${lim}).`]:['bad',`No cumple: un ${c.kind==='4x4'?'todoterreno':'turismo'} tiene que estar matriculado en ${lim} o antes.`]}
+function renderCars(){
+  if(!$('carList'))return;
+  if($('carList').contains(document.activeElement)&&document.activeElement.tagName==='TEXTAREA'){fetchVideos();return}
+  const l=[...cars].sort((a,b)=>(b.id===cfg.carId)-(a.id===cfg.carId)||(b.created||0)-(a.created||0));
+  $('carList').innerHTML=l.length?l.map(c=>{const [k,t]=rule(c),chosen=c.id===cfg.carId;
+    const vids=Array.isArray(c.videos)&&c.videos.length?`<div class="vids">${c.videos.slice(0,6).map(v=>`<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><img alt="" src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" loading="lazy"><span>${esc(v.title)}</span></a>`).join('')}</div>`:'';
+    return `<div class="card car${chosen?' chosen':''}" data-id="${esc(c.id)}">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><h3 style="margin:0">${esc(c.model)}</h3>${chosen?'<span class="tag" style="background:var(--fire);color:#fff;border-color:var(--fire)">Nuestro coche</span>':''}</div>
+      <p class="note" style="margin:.3em 0">${[c.year?'Año '+esc(c.year):'',c.kind==='4x4'?'Todoterreno':'Turismo o furgoneta',c.price?eur(+c.price):''].filter(Boolean).join(' · ')}${c.url&&/^https:\/\//.test(c.url)?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Ver anuncio</a>`:''}</p>
+      <p style="margin:.3em 0;color:${k==='ok'?'var(--ok)':k==='bad'?'var(--bad)':'var(--mute)'}"><b>${esc(t)}</b></p>
+      <h3 style="font-size:18px">Vídeos de averías y soluciones</h3>
+      ${vids}<div class="ylinks">${YQ.map(([lab,q])=>`<a href="${ytLink(c.model+' '+q)}" target="_blank" rel="noopener">${lab}</a>`).join('')}</div>
+      <label class="psel" style="margin-top:12px"><span>Notas de este coche (averías vistas, dudas, precio pactado…)</span><textarea data-act="notes" rows="3">${esc(c.notes||'')}</textarea></label>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${chosen?'<button type="button" class="ghost" data-act="unchoose">Ya no es el elegido</button>':'<button type="button" data-act="choose">Es el nuestro</button>'}<button type="button" class="ghost" data-act="del">Borrar</button></div>
+    </div>`}).join(''):'<p class="note">Aún no hay coches. Apunta el primero arriba.</p>';
+  fetchVideos();
+}
+$('fCarAdd').addEventListener('submit',e=>{e.preventDefault();const m=$('cModel').value.trim();if(!m)return;
+  save('cars',uid(),{model:m,year:$('cYear').value.trim(),kind:$('cKind').value,price:+$('cPrice').value||0,url:$('cUrl').value.trim(),notes:'',created:Date.now()},true);
+  ['cModel','cYear','cPrice','cUrl'].forEach(i=>$(i).value='');});
+$('carList').addEventListener('click',e=>{const a=e.target.dataset.act;if(!a)return;const id=e.target.closest('.car').dataset.id,c=cars.find(x=>x.id===id);if(!c)return;
+  if(a==='choose')saveCfg({carId:id,car:c.model});if(a==='unchoose')saveCfg({carId:'',car:''});
+  if(a==='del'){if(e.target.dataset.sure&&cfg.carId===id)saveCfg({carId:'',car:''});askDel('cars',id,e.target)}});
+$('carList').addEventListener('change',e=>{if(e.target.dataset.act!=='notes')return;save('cars',e.target.closest('.car').dataset.id,{notes:e.target.value})});
+// Vídeos con miniatura: solo si config.js tiene una clave gratis de YouTube. Se buscan una vez por coche y se guardan.
+const ytBusy=new Set();
+async function fetchVideos(){const key=(window.RAID_CONFIG||{}).youtubeKey;if(!key||!online()||!session)return;
+  for(const c of cars){if(Array.isArray(c.videos)||ytBusy.has(c.id))continue;ytBusy.add(c.id);
+    try{const r=await fetch('https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&maxResults=6&relevanceLanguage=es&q='+encodeURIComponent(c.model+' averías comunes solución')+'&key='+encodeURIComponent(key));
+      const j=await r.json();if(!r.ok)throw new Error(j.error&&j.error.message||r.status);
+      save('cars',c.id,{videos:(j.items||[]).map(it=>({id:it.id&&it.id.videoId,title:it.snippet&&it.snippet.title||''})).filter(v=>v.id)})}
+    catch(err){st('No se pudieron buscar vídeos: '+(err&&err.message||err))}}}
 
 // ---------- delete confirm (in-page) ----------
 function askDel(col,id,btn){
@@ -275,7 +323,7 @@ $('fRb').addEventListener('submit',async e=>{e.preventDefault();
     if(error){$('rbMsg').textContent='No se pudo subir '+f.name+': '+error.message;$('rbBtn').disabled=false;return}
     await putBlob(path,f);
     await save('roadbook',uid(),{kind:'file',stage:$('rbStage').value,title:($('rbTitle').value.trim()||f.name)+(fs.length>1?` (${n})`:''),path,type:f.type||'',created:Date.now()},true)}
-  $('rbMsg').textContent='Subido. Ya lo tienen los 3.';$('rbBtn').disabled=false;$('rbFile').value='';$('rbTitle').value='';});
+  $('rbMsg').textContent='Subido. Ya lo tiene todo el equipo.';$('rbBtn').disabled=false;$('rbFile').value='';$('rbTitle').value='';});
 $('fRn').addEventListener('submit',e=>{e.preventDefault();save('roadbook',uid(),{kind:'note',stage:$('rnStage').value,text:$('rnText').value.trim(),created:Date.now()},true);$('rnText').value='';});
 
 // ---------- apariencia ----------
@@ -313,8 +361,8 @@ Object.entries(pending).forEach(([k,r])=>{if(r)rows.set(k,r);else rows.delete(k)
 const cache=()=>lsSet(LS,[...rows.values()]);
 const byCol=c=>[...rows.values()].filter(r=>r.col===c).map(r=>Object.assign({},r.data,{id:r.id.slice(c.length+1)}));
 function apply(){
-  tasks=byCol('tasks');exps=byCol('expenses');gear=byCol('gear');rb=byCol('roadbook');
-  const c=rows.get('config/main');if(c&&c.data){const d=c.data;cfg={names:(d.names&&d.names.length===3)?[...d.names]:cfg.names,car:d.car||'',budgets:Object.assign({},d.budgets||{})}}
+  tasks=byCol('tasks');exps=byCol('expenses');gear=byCol('gear');rb=byCol('roadbook');cars=byCol('cars');
+  const c=rows.get('config/main');if(c&&c.data){const d=c.data;cfg={names:(d.names&&d.names.length===3)?[...d.names]:cfg.names,active:Array.isArray(d.active)&&d.active.length===3?[...d.active]:null,car:d.car||'',carId:d.carId||'',budgets:Object.assign({},d.budgets||{})}}
   renderNames();renderTasks();renderExp();renderGear();renderRb();
 }
 async function push(key,row){
@@ -329,7 +377,7 @@ function queue(key,row){pending[key]=row;lsSet(LQ,pending);cache();apply();
 function save(col,id,data,isNew){const key=col+'/'+id,prev=rows.get(key);const row={id:key,col,data:isNew?data:Object.assign({},prev&&prev.data,data)};rows.set(key,row);return queue(key,row)}
 function remove(col,id){const key=col+'/'+id;rows.delete(key);return queue(key,null)}
 function saveCfg(p){cfg=Object.assign({},cfg,p);return save('config','main',cfg,true)}
-const onlineMsg=()=>'Conectado: los cambios se ven al momento en los móviles de los 3.';
+const onlineMsg=()=>'Conectado: los cambios se ven al momento en los móviles de todo el equipo.';
 
 async function start(){
   st('Cargando datos del equipo…');
